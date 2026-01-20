@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beylerbeyi Lokantaları - Esenyurt | QR Menü</title>
+  <meta name="description" content="Beylerbeyi Lokantaları - Esenyurt QR Menü" />
+  <meta name="theme-color" content="#b91c1c" />
+  <link rel="icon" type="image/png" href="img/logo.png">
+
+  <style>
+    /* Sıcak Lokanta/Kebap teması */
+    :root{
+      --bg:#fbf7f2;
+      --paper:#fffaf4;
+      --card:#ffffff;
+      --text:#1b1b1b;
+      --muted:#5d5d5d;
+      --line:rgba(0,0,0,.08);
+
+      --accent:#b91c1c;           /* kebap kırmızısı */
+      --accent2:rgba(185,28,28,.10);
+      --gold:#c08a2d;             /* sıcak altın */
+      --gold2:rgba(192,138,45,.14);
+
+      --radius:16px;
+      --shadow: 0 12px 30px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    body{
+      margin:0;color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(185,28,28,.09), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(192,138,45,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg), #fff);
+    }
+    /* Çok hafif masa örtüsü deseni */
+    body:before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;opacity:.08;
+      background-image:
+        linear-gradient(45deg, rgba(185,28,28,.35) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(185,28,28,.35) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(185,28,28,.35) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(185,28,28,.35) 75%);
+      background-size: 34px 34px;
+      background-position: 0 0, 0 17px, 17px -17px, -17px 0px;
+      mix-blend-mode:multiply;
+    }
+    a{color:inherit}
+
+    /* Splash (logo animation) */
+    .splash{
+      position:fixed;inset:0;z-index:9999;
+      display:flex;align-items:center;justify-content:center;
+      background:
+        radial-gradient(900px 600px at 50% 30%, rgba(185,28,28,.15), transparent 55%),
+        radial-gradient(900px 600px at 60% 60%, rgba(192,138,45,.18), transparent 55%),
+        linear-gradient(180deg,#fffaf4,#fbf7f2);
+    }
+    .splash-inner{
+      width:min(560px, 92vw);
+      padding:22px;border-radius:22px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      text-align:center;
+      transform: translateY(6px);
+      animation: popIn .55s ease-out both;
+    }
+    @keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(6px) scale(1)}}
+    .splash-logo{
+      width:118px;height:118px;border-radius:28px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.70);
+      display:inline-flex;align-items:center;justify-content:center;
+      overflow:hidden;
+      box-shadow:0 0 0 rgba(185,28,28,0);
+      animation: glow 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes glow{from{box-shadow:0 0 0 rgba(185,28,28,0)}to{box-shadow:0 0 26px rgba(185,28,28,.18)}}
+    .splash-logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .splash-title{margin:14px 0 6px;font-weight:950;letter-spacing:.3px}
+    .splash-sub{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .splash-bar{
+      height:10px;border-radius:999px;margin:16px auto 0;
+      width:min(420px, 84vw);
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(0,0,0,.04);
+      overflow:hidden;
+    }
+    .splash-bar > div{
+      height:100%;
+      background:linear-gradient(90deg, rgba(185,28,28,.20), rgba(185,28,28,.75), rgba(192,138,45,.55), rgba(185,28,28,.20));
+      width:40%;
+      animation: loading 1.1s ease-in-out infinite;
+    }
+    @keyframes loading{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+    .splash.hide{animation: splashOut .55s ease-in both}
+    @keyframes splashOut{from{opacity:1}to{opacity:0;visibility:hidden}}
+
+    /* Layout */
+    .wrap{max-width:1120px;margin:0 auto;padding:14px}
+
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,250,244,.88);
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .top-inner{max-width:1120px;margin:0 auto;padding:12px 14px}
+
+    .brand{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .brand-left{display:flex;gap:12px;align-items:center;min-width:0}
+    .brand-logo{
+      width:54px;height:54px;border-radius:16px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.8);
+      overflow:hidden;flex:0 0 auto;
+      box-shadow:0 10px 20px rgba(0,0,0,.08);
+    }
+    .brand-logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .title{display:flex;flex-direction:column;gap:4px;min-width:0}
+    h1{margin:0;font-size:18px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:13px;line-height:1.35}
+
+    .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .badge{
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.70);
+      color:var(--text);font-size:13px;font-weight:700;
+    }
+    .badge.accent{
+      border-color:rgba(185,28,28,.25);
+      background:linear-gradient(180deg, rgba(185,28,28,.12), rgba(192,138,45,.10));
+      color:#7a1414;
+    }
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:12px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.75);
+      text-decoration:none;font-weight:900;font-size:14px;
+      box-shadow:0 10px 20px rgba(0,0,0,.06);
+    }
+    .btn.primary{
+      border-color:rgba(185,28,28,.25);
+      background:linear-gradient(180deg, rgba(185,28,28,.12), rgba(185,28,28,.06));
+      color:#7a1414;
+    }
+    .btn:active{transform:scale(.99)}
+
+    .lang{
+      display:inline-flex;gap:8px;align-items:center;margin-left:auto;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.75);
+      padding:6px;border-radius:14px;
+      box-shadow:0 10px 20px rgba(0,0,0,.06);
+    }
+    .lang button{
+      cursor:pointer;border:0;background:transparent;color:var(--text);
+      padding:8px 10px;border-radius:12px;font-weight:950;font-size:13px;opacity:.75
+    }
+    .lang button.active{
+      background:linear-gradient(180deg, rgba(185,28,28,.12), rgba(192,138,45,.12));
+      border:1px solid rgba(185,28,28,.20);
+      opacity:1;
+    }
+
+    /* Campaign */
+    .announce{
+      margin-top:10px;border:1px solid rgba(185,28,28,.18);
+      background:linear-gradient(90deg, rgba(185,28,28,.10), rgba(192,138,45,.12));
+      padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.35;
+      display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+      box-shadow:0 10px 20px rgba(0,0,0,.05);
+    }
+    .announce b{color:#7a1414}
+    .announce .x{
+      cursor:pointer;user-select:none;border:1px solid rgba(0,0,0,.12);
+      background:rgba(255,255,255,.70);padding:6px 9px;border-radius:10px;font-weight:950;
+    }
+
+    /* Search + filters */
+    .panel{
+      margin:14px 0 12px;
+      background:rgba(255,255,255,.80);
+      border:1px solid rgba(0,0,0,.10);
+      border-radius:var(--radius);
+      padding:12px;
+      box-shadow:0 12px 24px rgba(0,0,0,.05);
+    }
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .search{
+      flex:1;min-width:220px;
+      background:rgba(0,0,0,.03);
+      border:1px solid rgba(0,0,0,.10);
+      color:var(--text);
+      padding:12px 12px;border-radius:12px;outline:none;font-size:14px;
+    }
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      padding:9px 10px;border-radius:999px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.75);
+      cursor:pointer;user-select:none;font-size:13px;font-weight:900;
+    }
+    .chip.active{
+      border-color:rgba(185,28,28,.25);
+      background:linear-gradient(180deg, rgba(185,28,28,.12), rgba(192,138,45,.10));
+      color:#7a1414;
+    }
+    .hint{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.4}
+
+    /* Cards */
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
+
+    .card{
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(0,0,0,.10);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:0 12px 24px rgba(0,0,0,.05);
+    }
+    .card-head{
+      padding:12px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+      background:linear-gradient(180deg, rgba(185,28,28,.06), rgba(192,138,45,.06), transparent);
+      border-bottom:1px solid rgba(0,0,0,.08);
+      cursor:pointer;
+    }
+    .card-title{display:flex;flex-direction:column;gap:3px}
+    .card-title b{font-size:15px}
+    .card-title span{font-size:12.5px;color:var(--muted)}
+    .toggle{opacity:.85;font-size:13px;font-weight:850}
+    .card-body{padding:0 12px 10px}
+
+    .item{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+      padding:10px 0;border-top:1px solid rgba(0,0,0,.08);
+    }
+    .item:first-child{border-top:none}
+    .left{display:flex;gap:10px;align-items:flex-start;min-width:0}
+    .meta{min-width:0}
+    .name{font-weight:950}
+    .desc{margin-top:3px;color:var(--muted);font-size:13px;line-height:1.35}
+    .price{white-space:nowrap;font-weight:950;color:#7a1414;font-size:14.5px}
+
+    .empty{
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.78);
+      border-radius:16px;padding:14px;
+      box-shadow:0 12px 24px rgba(0,0,0,.05);
+    }
+    .footer{
+      margin:14px 0 24px;
+      color:var(--muted);font-size:13px;line-height:1.55;
+      border-top:1px solid rgba(0,0,0,.10);
+      padding-top:14px;
+    }
+
+    /* Floating buttons */
+    .float{
+      position:fixed;right:12px;bottom:12px;z-index:60;
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .fab{
+      display:flex;align-items:center;justify-content:center;
+      width:54px;height:54px;border-radius:16px;
+      border:1px solid rgba(0,0,0,.12);
+      background:rgba(255,255,255,.85);
+      backdrop-filter: blur(10px);
+      text-decoration:none;font-size:20px;
+      box-shadow:0 12px 24px rgba(0,0,0,.10);
+    }
+    .fab.primary{
+      border-color:rgba(185,28,28,.22);
+      background:linear-gradient(180deg, rgba(185,28,28,.12), rgba(192,138,45,.10));
+      color:#7a1414;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Splash -->
+  <div class="splash" id="splash">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <img src="img/logo.png" alt="Beylerbeyi Lokantaları Logo">
+      </div>
+      <div class="splash-title" id="splashTitle">Beylerbeyi Lokantaları</div>
+      <p class="splash-sub" id="splashSub">QR Menü yükleniyor…</p>
+      <div class="splash-bar"><div></div></div>
+    </div>
+  </div>
+
+  <div id="top"></div>
+
+  <div class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-logo"><img src="img/logo.png" alt="Logo"></div>
+          <div class="title">
+            <h1 id="t_title">BEYLERBEYİ LOKANTALARI - ESENYURT</h1>
+            <div class="sub" id="t_addr">Zafer, Doğan Araslı Blv. NO:81B, 34513 Esenyurt/İstanbul</div>
+          </div>
+        </div>
+
+        <div class="badges">
+          <div class="badge accent" id="t_delivery">Paket Servis Vardır</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn primary" href="tel:+905415079160" id="t_call_btn">📞 Sipariş: 0541 507 91 60</a>
+        <a class="btn" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Zafer%2C%20Do%C4%9Fan%20Arasl%C4%B1%20Blv.%20NO%3A81B%2C%2034513%20Esenyurt%2F%C4%B0stanbul"
+           id="t_maps_btn">📍 Yol Tarifi</a>
+        <a class="btn" target="_blank" rel="noopener"
+           href="https://wa.me/905415079160?text=Merhaba%20Beylerbeyi%20Lokantalar%C4%B1%20(Esenyurt)%20sipari%C5%9F%20vermek%20istiyorum."
+           id="t_wa_btn">💬 WhatsApp</a>
+
+        <div class="lang" title="Dil / Language">
+          <button id="btnTR" class="active" onclick="setLang('tr')">TR</button>
+          <button id="btnEN" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <div class="announce" id="announce">
+        <div id="t_campaign">
+          <b>🔥 1 KG KANAT 550 TL 🔥</b> Yanında: Cola Turka + Pilav + Ezme + Salata + Pide + Lavaş
+        </div>
+        <div class="x" id="announceClose" onclick="document.getElementById('announce').style.display='none'">Kapat</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <div class="row">
+        <input id="q" class="search" placeholder="Menüde ara…" />
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="hint" id="t_hint">
+        • Kategori seçerek filtreleyebilirsin. • TR/EN dil seçimi yukarıdadır.
+      </div>
+    </div>
+
+    <div class="grid" id="menuGrid"></div>
+
+    <div class="footer">
+      <div id="t_note"></div>
+      <div style="margin-top:8px;">© <span id="year"></span> Beylerbeyi Lokantaları - Esenyurt</div>
+    </div>
+  </div>
+
+  <div class="float">
+    <a class="fab primary" href="tel:+905415079160" title="Ara">📞</a>
+    <a class="fab" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı">⬆️</a>
+  </div>
+
+  <script>
+    const MENU = [
+      { tr:"Çorbalar", en:"Soups", items:[
+        { tr:"Ezogelin", en:"Ezogelin Soup", price:"₺85,00" },
+        { tr:"Süzme Mercimek", en:"Strained Lentil Soup", price:"₺85,00" },
+        { tr:"Yayla Çorbası", en:"Yayla (Yogurt) Soup", price:"₺85,00" },
+        { tr:"Tavuk suyu", en:"Chicken Broth Soup", price:"₺100,00" },
+        { tr:"Kelle Paça", en:"Head & Trotter Soup", price:"₺290,00" },
+      ]},
+      { tr:"Tatlılar", en:"Desserts", items:[
+        { tr:"Sütlaç", en:"Rice Pudding", price:"₺120,00" },
+        { tr:"Kemal Paşa", en:"Kemal Pasha Dessert", price:"₺90,00" },
+        { tr:"Kadayıf", en:"Kadayif", price:"₺120,00" },
+        { tr:"Puding", en:"Pudding", price:"₺80,00" },
+        { tr:"Supangle", en:"Chocolate Pudding (Supangle)", price:"₺80,00" },
+        { tr:"Revani", en:"Semolina Cake (Revani)", price:"₺85,00" },
+      ]},
+      { tr:"Tavuk Yemekleri", en:"Chicken Dishes", items:[
+        { tr:"Tavuk Sote", en:"Chicken Saute", price:"₺190,00" },
+        { tr:"Haşlama", en:"Boiled Chicken", price:"₺190,00" },
+        { tr:"Şinitzel", en:"Chicken Schnitzel", price:"₺190,00" },
+        { tr:"Piliç Topkapı", en:"Chicken Topkapi", price:"₺190,00" },
+        { tr:"Fırın But", en:"Oven Baked Chicken Leg", price:"₺190,00" },
+        { tr:"Asya Tavuk", en:"Asian Style Chicken", price:"₺190,00" },
+        { tr:"Osmanlı Usülü", en:"Ottoman Style Chicken", price:"₺190,00" },
+        { tr:"Limon Soslu", en:"Lemon Sauce Chicken", price:"₺190,00" },
+        { tr:"Soya Soslu", en:"Soy Sauce Chicken", price:"₺190,00" },
+        { tr:"Köri Soslu", en:"Curry Sauce Chicken", price:"₺190,00" },
+        { tr:"Barbekü Soslu", en:"BBQ Sauce Chicken", price:"₺190,00" },
+      ]},
+      { tr:"Etli - Sebzeli Yemekler", en:"Meat & Vegetable Dishes", items:[
+        { tr:"Orman Kebap", en:"Forest Kebab", price:"₺250,00" },
+        { tr:"Patlıcan Kebap", en:"Eggplant Kebab", price:"₺250,00" },
+        { tr:"Kayseri Tava", en:"Kayseri Tray Kebab", price:"₺240,00" },
+        { tr:"Ekşili Köfte", en:"Sour Meatballs", price:"₺230,00" },
+        { tr:"İzmir Köfte", en:"Izmir Meatballs", price:"₺230,00" },
+        { tr:"Çiftlik Kebap", en:"Farmhouse Kebab", price:"₺240,00" },
+        { tr:"Saray Kebap", en:"Palace Kebab", price:"₺230,00" },
+        { tr:"Osmanlı Bohça", en:"Ottoman Bundle", price:"₺230,00" },
+        { tr:"Aşide Kebabı", en:"Ashide Kebab", price:"₺230,00" },
+        { tr:"Püreli Kebap", en:"Kebab with Mashed Potatoes", price:"₺230,00" },
+        { tr:"Manisa Kebabı", en:"Manisa Kebab", price:"₺230,00" },
+        { tr:"Diyarbakır Güveç", en:"Diyarbakir Casserole", price:"₺230,00" },
+        { tr:"Adıyaman Patlıcan", en:"Adiyaman Eggplant Dish", price:"₺230,00" },
+        { tr:"Akdeniz Gurme", en:"Mediterranean Gourmet", price:"₺230,00" },
+        { tr:"Enginar Dolma", en:"Stuffed Artichoke", price:"₺230,00" },
+      ]},
+      { tr:"Sebze Yemekleri", en:"Vegetable Dishes", items:[
+        { tr:"Ispanak", en:"Spinach", price:"₺140,00" },
+        { tr:"Brüksel Lahana", en:"Brussels Sprouts", price:"₺190,00" },
+        { tr:"Karnıbahar", en:"Cauliflower", price:"₺140,00" },
+        { tr:"Pırasa", en:"Leek", price:"₺140,00" },
+        { tr:"Zeytinyağlı Dolma", en:"Stuffed Vegetables (Olive Oil)", price:"₺200,00" },
+        { tr:"Taze Fasülye", en:"Green Beans", price:"₺140,00" },
+        { tr:"Pazı Kavurma", en:"Sauteed Chard", price:"₺190,00" },
+        { tr:"Patlıcan Tava", en:"Fried Eggplant", price:"₺190,00" },
+      ]},
+      { tr:"Sulu Yemek", en:"Stews", items:[
+        { tr:"Nohut", en:"Chickpeas Stew", price:"₺150,00" },
+        { tr:"Kuru Fasulye", en:"White Beans Stew", price:"₺150,00" },
+        { tr:"Bombai Fasulye", en:"Bombay Beans", price:"₺200,00" },
+      ]},
+      { tr:"Et Yemekleri", en:"Meat Dishes", items:[
+        { tr:"Tas Kebap", en:"Tas Kebab (Beef Stew)", price:"₺320,00" },
+        { tr:"Rize Kavurma", en:"Rize Roasted Meat", price:"₺410,00" },
+        { tr:"Fırın Kebap", en:"Oven Kebab", price:"₺250,00" },
+        { tr:"Kayseri Tava", en:"Kayseri Tray Kebab", price:"₺240,00" },
+        { tr:"Arnavut Ciğeri", en:"Albanian Liver", price:"₺300,00" },
+        { tr:"Edirne Tava", en:"Edirne Fried Meat", price:"₺280,00" },
+        { tr:"Güveç", en:"Casserole", price:"₺280,00" },
+        { tr:"Patlıcan Güveç", en:"Eggplant Casserole", price:"₺240,00" },
+      ]},
+      { tr:"Kebap Çeşitleri", en:"Kebab Varieties", items:[
+        { tr:"Tavuk Şiş", en:"Chicken Shish", price:"₺290,00" },
+        { tr:"Kanat Porsiyon", en:"Chicken Wings (Portion)", price:"₺350,00" },
+        { tr:"Adana", en:"Adana Kebab", price:"₺350,00" },
+        { tr:"Urfa", en:"Urfa Kebab", price:"₺350,00" },
+        { tr:"Kuzu Şiş", en:"Lamb Shish", price:"₺430,00" },
+      ]},
+      { tr:"Döner Çeşitleri", en:"Doner Varieties", items:[
+        { tr:"Et Dürüm", en:"Beef Doner Wrap", price:"₺340,00" },
+        { tr:"Et - Tombik", en:"Beef Doner (Tombik Bread)", price:"₺300,00" },
+        { tr:"Et - Pilav Üstü", en:"Beef Doner over Rice", price:"₺420,00" },
+        { tr:"Et Porsiyon", en:"Beef Doner (Portion)", price:"₺390,00" },
+        { tr:"Tavuk Dürüm", en:"Chicken Doner Wrap", price:"₺220,00" },
+        { tr:"Urfa Dürüm", en:"Urfa Kebab Wrap", price:"₺240,00" },
+        { tr:"Adana Dürüm", en:"Adana Kebab Wrap", price:"₺240,00" },
+      ]},
+    ];
+
+    const PHONE_TEXT = "0541 507 91 60";
+
+    const I18N = {
+      tr: {
+        delivery:"Paket Servis Vardır",
+        searchPH:"Menüde ara… (örn: kelle, adana, kuru, sütlaç)",
+        hint:"• Kategori seçerek filtreleyebilirsin. • TR/EN dil seçimi yukarıdadır.",
+        note:"<b>Bilgilendirme:</b> Et ve tavuk ürünlerimiz %100 yerli, katkısız ve tamamen helaldir. Hiçbir yemeğimizde katkı maddesi kullanılmaz. Ürünlerimiz GİMDES sertifikalıdır.<br><br><b>Not:</b> Fiyatlar ve ürünler dönemsel olarak değişebilir. Alerjen/içerik bilgisi için personelimize sorabilirsiniz.",
+        call:"📞 Sipariş: " + PHONE_TEXT,
+        maps:"📍 Yol Tarifi",
+        wa:"💬 WhatsApp",
+        all:"Tümü",
+        toggleOpen:"Aç/Kapat ⌄",
+        toggleClosed:"Aç/Kapat ⌃",
+        emptyTitle:"Sonuç bulunamadı.",
+        emptyHint:"Aramayı değiştir veya kategori filtresini “Tümü” yap.",
+        splashSub:"QR Menü yükleniyor…",
+        close:"Kapat"
+      },
+     
